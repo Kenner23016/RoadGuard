@@ -1,0 +1,8 @@
+<resources>
+<style name="Base.Theme.RoadGuard" parent="Theme.Material3.DayNight.NoActionBar">
+<item name="colorPrimary">@color/rg_blue</item><item name="colorSecondary">@color/rg_blue</item>
+<item name="android:statusBarColor">@color/rg_bg</item><item name="android:navigationBarColor">@color/rg_bg</item>
+<item name="android:windowLightStatusBar">@bool/light_system_bars</item><item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
+<item name="android:windowBackground">@color/rg_bg</item>
+</style><style name="Theme.RoadGuard" parent="Base.Theme.RoadGuard"/>
+</resources>

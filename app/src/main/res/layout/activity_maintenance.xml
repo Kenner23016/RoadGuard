@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/rg_bg" android:fitsSystemWindows="true" android:orientation="vertical">
+<androidx.appcompat.widget.Toolbar android:id="@+id/toolbarMaintenance" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" android:background="@color/rg_bg" app:title="Mantenimientos" app:titleTextColor="@color/rg_navy"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:orientation="vertical">
+<Button android:id="@+id/btnAddMaintenance" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nuevo mantenimiento" app:backgroundTint="@color/rg_blue"/>
+<Button android:id="@+id/btnSyncMaintenance" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sincronizar datos"/>
+<TextView android:id="@+id/syncStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/rg_muted" android:padding="8dp"/>
+</LinearLayout>
+<ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="18dp" android:orientation="vertical">
+<TextView android:id="@+id/maintenanceMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="No tienes mantenimientos todavía. Agrega el primero." android:textColor="@color/rg_muted" android:padding="16dp"/>
+<LinearLayout android:id="@+id/maintenanceContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+</LinearLayout></ScrollView></LinearLayout>

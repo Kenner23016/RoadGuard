@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/rg_bg" android:fitsSystemWindows="true">
+<androidx.appcompat.widget.Toolbar android:id="@+id/toolbarHome" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" android:background="@color/rg_bg" app:title="RoadGuard" app:titleTextColor="@color/rg_navy"/>
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="24dp" android:orientation="vertical">
+<ImageView android:layout_width="match_parent" android:layout_height="155dp" android:src="@drawable/roadguard_logo" android:contentDescription="@string/logo_desc" android:scaleType="fitCenter"/>
+<TextView android:id="@+id/txtBienvenida" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="Bienvenido a RoadGuard" android:textStyle="bold" android:textSize="23sp" android:textColor="@color/rg_navy" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Tu asistente de mantenimiento y viajes" android:textColor="@color/rg_muted"/>
+<Button android:id="@+id/btnMantenimientos" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30dp" android:text="Gestión de mantenimientos" app:backgroundTint="@color/rg_blue"/>
+<Button android:id="@+id/btnMapa" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Ubicación de nuestras oficinas" app:backgroundTint="@color/rg_blue"/>
+<Button android:id="@+id/btnTrips" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Gestión de viajes"/>
+<Button android:id="@+id/btnExpenses" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Gestión de gastos"/>
+<Button android:id="@+id/btnReminders" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Notificaciones"/>
+<Button android:id="@+id/btnVehicle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mi vehículo y apariencia"/>
+<Button android:id="@+id/btnPerfil" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Mi perfil"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="Tus registros se guardan en este dispositivo y se sincronizan al disponer de conexión." android:textColor="@color/rg_muted"/>
+</LinearLayout></ScrollView></LinearLayout>

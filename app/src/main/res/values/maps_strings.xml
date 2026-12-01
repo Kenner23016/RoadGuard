@@ -1,0 +1,12 @@
+<resources>
+    <string name="offices_screen_title">Nuestras oficinas</string>
+    <string name="office_title">RoadGuard - Sede Central Santa Ana</string>
+    <string name="office_address">Entre 3a Calle Pte. y 8a Av. Sur, Santa Ana</string>
+    <string name="map_loading">Cargando mapa…</string>
+    <string name="map_connection_error">No se pudo cargar el mapa. Comprueba tu conexión.</string>
+    <string name="map_retry">Reintentar</string>
+    <string name="map_attribution">© OpenStreetMap contributors</string>
+    <string name="map_center">Centrar oficinas</string>
+    <string name="map_zoom_in">Acercar</string>
+    <string name="map_zoom_out">Alejar</string>
+</resources>

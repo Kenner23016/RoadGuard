@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /usuarios/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.id == uid
+        && request.resource.data.correo == request.auth.token.email;
+      allow delete: if false;
+    }
+    match /mantenimientos/{id} {
+      function owner() { return request.auth != null && resource.data.usuarioId == request.auth.uid; }
+      function validIncoming() {
+        return request.auth != null && request.resource.data.usuarioId == request.auth.uid
+          && request.resource.data.id == id
+          && request.resource.data.keys().hasOnly(['id','usuarioId','tipo','nombre','costoCentavos','fechaProxima','kilometrajeProximo','fechaCreacion','fechaActualizacion','eliminado'])
+          && request.resource.data.tipo in ['PREVENTIVO','MODIFICACION']
+          && request.resource.data.nombre is string
+          && request.resource.data.costoCentavos is int
+          && request.resource.data.costoCentavos >= 0
+          && request.resource.data.eliminado is bool;
+      }
+      allow create: if validIncoming();
+      allow read: if owner();
+      allow update: if owner() && validIncoming();
+      allow delete: if false; // borrado lógico, sincronizable offline
+    }
+    match /registros/{id} {
+      function owner() { return request.auth != null && resource.data.usuarioId == request.auth.uid; }
+      function validIncoming() {
+        let d = request.resource.data;
+        return request.auth != null && d.usuarioId == request.auth.uid
+          && d.keys().hasOnly(['usuarioId','tipo','nombre','detalle','fecha','fin','centavos','cantidad','distancia','revision','eliminado'])
+          && d.tipo in ['GASTO','GASOLINA','VIAJE','VEHICULO','PREFERENCIAS']
+          && d.nombre is string && d.nombre.size() <= 500
+          && d.detalle is string && d.detalle.size() <= 2000
+          && d.fecha is int && d.fecha > 0 && d.fin is int
+          && d.centavos is int && d.centavos >= 0 && d.centavos <= 100000000000
+          && d.cantidad is number && d.cantidad >= -1
+          && d.distancia is number && d.distancia >= -1
+          && d.revision is int && d.revision > 0 && d.eliminado is bool
+          && (d.tipo != 'VEHICULO' || id == 'vehicle_' + request.auth.uid)
+          && (d.tipo != 'PREFERENCIAS' || id == 'preferences_' + request.auth.uid);
+      }
+      allow read: if owner();
+      allow create: if validIncoming();
+      allow update: if owner() && validIncoming();
+      allow delete: if false;
+    }
+  }
+}
